@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card narrow">
+    <h1>Nova aposta</h1>
+    <p>Escolha um adversário, o valor em fichas e um crupiê online. As fichas só serão transferidas depois que o crupiê aprovar e selecionar o vencedor.</p>
+
+    <form method="post">
+        <label>Adversário</label>
+        <select name="opponent_id" required>
+            {% for p in players %}
+                <option value="{{ p.id }}">{{ p.username }} — {{ "{:,}".format(p.balance).replace(",", ".") }} fichas</option>
+            {% endfor %}
+        </select>
+
+        <label>Crupiê online</label>
+        <select name="dealer_id" required>
+            {% for d in dealers %}
+                <option value="{{ d.id }}">{{ d.username }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Quantidade de fichas</label>
+        <input name="amount" type="number" min="1" required>
+
+        <button type="submit">Enviar aposta</button>
+    </form>
+
+    {% if not dealers %}
+        <p class="warning">Nenhum crupiê está online agora.</p>
+    {% endif %}
+</section>
+{% endblock %}

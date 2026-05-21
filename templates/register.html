@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-card">
+    <h1>Criar conta</h1>
+    <p>Todo jogador começa com 1.000 fichas.</p>
+
+    <form method="post">
+        <label>Usuário</label>
+        <input name="username" required>
+
+        <label>Senha</label>
+        <input name="password" type="password" required>
+
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <p class="small">Já tem conta? <a href="{{ url_for('login') }}">Entrar</a></p>
+</section>
+{% endblock %}

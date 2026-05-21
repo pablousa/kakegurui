@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+    <section class="card">
+        <h1>Painel Admin</h1>
+        <form method="post">
+            <label>Usuário</label>
+            <select name="user_id" required>
+                {% for u in users %}
+                    <option value="{{ u.id }}">{{ u.username }} — {{ u.role }} — {{ "{:,}".format(u.balance).replace(",", ".") }} fichas</option>
+                {% endfor %}
+            </select>
+
+            <label>Ação</label>
+            <select name="action">
+                <option value="add">Adicionar fichas</option>
+                <option value="remove">Remover fichas</option>
+            </select>
+
+            <label>Quantidade</label>
+            <input type="number" name="amount" min="1" required>
+
+            <label>Descrição</label>
+            <input name="description" placeholder="Ex: premiação de evento">
+
+            <button type="submit">Aplicar</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Cargos</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Usuário</th>
+                    <th>Online</th>
+                    <th>Cargo</th>
+                    <th>Salvar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.username }}</td>
+                    <td>{{ "Sim" if u.online else "Não" }}</td>
+                    <td>
+                        <form method="post" action="{{ url_for('update_role') }}" class="role-form">
+                            <input type="hidden" name="user_id" value="{{ u.id }}">
+                            <select name="role">
+                                <option value="player" {% if u.role == "player" %}selected{% endif %}>player</option>
+                                <option value="dealer" {% if u.role == "dealer" %}selected{% endif %}>dealer</option>
+                                <option value="admin" {% if u.role == "admin" %}selected{% endif %}>admin</option>
+                            </select>
+                    </td>
+                    <td><button type="submit">OK</button></form></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</div>
+
+<section class="card">
+    <h2>Histórico recente</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Usuário</th>
+                <th>Valor</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in transactions %}
+            <tr>
+                <td>{{ t.created_at }}</td>
+                <td>{{ t.username }}</td>
+                <td>{{ t.amount }}</td>
+                <td>{{ t.type }}</td>
+                <td>{{ t.description }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

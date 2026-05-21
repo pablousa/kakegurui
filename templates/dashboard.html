@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>Bem-vindo, {{ me.username }}</h1>
+        <p>Saldo atual: <strong>{{ "{:,}".format(me.balance).replace(",", ".") }}</strong> fichas</p>
+        <p>Cargo: <span class="tag">{{ me.role }}</span></p>
+    </div>
+    <a class="button secondary" href="{{ url_for('new_bet') }}">Criar aposta</a>
+</section>
+
+<div class="grid">
+    <section class="card">
+        <h2>Ranking</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Jogador</th>
+                    <th>Fichas</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in ranking %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ u.username }}</td>
+                    <td>{{ "{:,}".format(u.balance).replace(",", ".") }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <h2>Minhas apostas</h2>
+        {% if my_bets %}
+            <div class="bet-list">
+                {% for b in my_bets %}
+                    <div class="bet-item">
+                        <strong>#{{ b.id }} — {{ b.creator_name }} vs {{ b.opponent_name }}</strong>
+                        <span>Valor: {{ "{:,}".format(b.amount).replace(",", ".") }} fichas</span>
+                        <span>Crupiê: {{ b.dealer_name }}</span>
+                        <span>Status: <b>{{ b.status }}</b></span>
+                        {% if b.winner_name %}
+                            <span>Vencedor: {{ b.winner_name }}</span>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>Nenhuma aposta ainda.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
